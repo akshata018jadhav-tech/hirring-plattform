@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply for Internship - HireSphere</title>
+
+    <link rel="stylesheet" href="jobs.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body class="application-body">
+<header class="apply-navbar">
+    <div class="apply-logo">
+        <i class="fa-solid fa-graduation-cap"></i>
+        HireSphere
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="jobs.html">Jobs</a>
+        <a href="internships.html">Internships</a>
+        <a href="login.html">Sign In</a>
+    </nav>
+</header>
+
+<section class="application-wrapper">
+    <div class="application-card">
+
+        <div class="steps">
+            <div class="step active">
+                <span>1</span>
+                <p>Application Form</p>
+            </div>
+            <div class="step-line"></div>
+            <div class="step">
+                <span>2</span>
+                <p>Review Details</p>
+            </div>
+            <div class="step-line"></div>
+            <div class="step">
+                <span>3</span>
+                <p>Submit</p>
+            </div>
+        </div>
+
+        <h1 id="internshipTitle">Apply for Internship</h1>
+
+        <p class="form-subtitle">
+            Complete your application for this internship opportunity.
+        </p>
+
+        <form id="internshipApplicationForm">
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="Enter your email" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" placeholder="Enter phone number" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Qualification</label>
+                    <input type="text" placeholder="Enter your qualification" required>
+                </div>
+            </div>
+
+            <div class="form-group full-width">
+                <label>Skills</label>
+                <input type="text" placeholder="Enter your skills">
+            </div>
+
+            <div class="upload-row">
+                <div class="form-group resume-box">
+                    <label>Upload Resume</label>
+                    <div class="file-box">
+                        <i class="fa-solid fa-file-arrow-up"></i>
+                        <span>Choose your resume</span>
+                        <input type="file" accept=".pdf,.doc,.docx">
+                    </div>
+                    <small>PDF, DOC or DOCX</small>
+                </div>
+
+                <div class="form-group photo-box">
+                    <label>Upload Photo</label>
+                    <div class="photo-upload">
+                        <i class="fa-solid fa-user"></i>
+                        <span>Upload Photo</span>
+                        <input type="file" accept="image/*">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group full-width">
+                <label>Cover Letter</label>
+                <textarea placeholder="Explain why you are suitable for this internship"></textarea>
+            </div>
+
+            <div class="button-area">
+                <button type="button" id="nextStepBtn">
+                    Next Step
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+
+        </form>
+    </div>
+</section>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const internshipId = params.get("job");
+
+const internshipTitles = {
+    "java-intern": "Java Developer Intern",
+    "frontend-intern": "Frontend Developer Intern",
+    "sql-intern": "SQL Developer Intern",
+    "web-intern": "Web Development Intern"
+};
+
+const title = internshipTitles[internshipId] || "Internship";
+
+document.getElementById("internshipTitle").textContent =
+    "Apply for " + title;
+
+document.getElementById("nextStepBtn").addEventListener("click", function () {
+    const form = document.getElementById("internshipApplicationForm");
+
+    if (!form.reportValidity()) {
+        return;
+    }
+
+    window.location.href =
+        "internship-review.html?job=" + encodeURIComponent(internshipId || "java-intern");
+});
+</script>
+</body>
+</html>

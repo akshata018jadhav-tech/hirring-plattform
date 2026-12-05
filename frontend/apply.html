@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Apply for Job - HireSphere</title>
+
+    <link rel="stylesheet" href="apply.css">
+
+    <link rel="stylesheet"
+        href="jobs.css"
+</head>
+
+<body class="application-body">
+
+    <!-- Navbar -->
+    <header class="apply-navbar">
+
+        <div class="apply-logo">
+            <i class="fa-solid fa-graduation-cap"></i>
+            HireSphere
+        </div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="jobs.html">Jobs</a>
+            <a href="jobs.html">Companies</a>
+            <a href="login.html">Sign In</a>
+        </nav>
+
+    </header>
+
+
+    <!-- Main Application Area -->
+    <section class="application-wrapper">
+
+        <div class="application-card">
+
+            <!-- Steps -->
+            <div class="steps">
+
+                <div class="step active">
+                    <span>1</span>
+                    <p>Application Form</p>
+                </div>
+
+                <div class="step-line"></div>
+
+                <div class="step">
+                    <span>2</span>
+                    <p>Review Details</p>
+                </div>
+
+                <div class="step-line"></div>
+
+                <div class="step">
+                    <span>3</span>
+                    <p>Submit</p>
+                </div>
+
+            </div>
+
+
+            <h1 id="jobTitle" >Apply for Java Developer</h1>
+
+            <p class="form-subtitle">
+                Complete your application to apply for this opportunity.
+            </p>
+
+
+            <form id="jobApplicationFrom">
+
+
+
+                <!-- Row 1 -->
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text"
+                            placeholder="Enter your full name"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email"
+                            placeholder="Enter your email"
+                            required>
+                    </div>
+
+                </div>
+
+
+                <!-- Row 2 -->
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel"
+                            placeholder="Enter phone number"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Qualification</label>
+                        <input type="text"
+                            placeholder="Enter your Qualification"
+                            required>
+                    </div>
+
+                </div>
+
+
+                <!-- Skills -->
+                <div class="form-group full-width">
+
+                    <label>Skills</label>
+
+                    <input type="text"
+                        placeholder="Enter your skills">
+
+                </div>
+
+
+                <!-- Resume + Photo -->
+                <div class="upload-row">
+
+                    <div class="form-group resume-box">
+
+                        <label>Upload Resume</label>
+
+                        <div class="file-box">
+
+                            <i class="fa-solid fa-file-arrow-up"></i>
+
+                            <span>
+                                Choose your resume
+                            </span>
+
+                            <input type="file"
+                                accept=".pdf,.doc,.docx"
+                            
+
+                        </div>
+
+                        <small>
+                            PDF, DOC or DOCX
+                        </small>
+
+                    </div>
+
+
+                    <div class="form-group photo-box">
+
+                        <label>Upload Photo</label>
+
+                        <div class="photo-upload">
+
+                            <i class="fa-solid fa-user"></i>
+
+                            <span>Upload Photo</span>
+
+                            <input type="file"
+                                accept="image/*">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Cover Letter -->
+                <div class="form-group full-width">
+
+                    <label>Cover Letter</label>
+
+                    <textarea
+                        placeholder="Write a short cover letter about why you are suitable for this job..."></textarea>
+
+                </div>
+
+
+                <!-- Button -->
+                <div class="button-area">
+
+                   <button type="button"
+    onclick="window.location.href='application-review.html'+window.location.search">
+    Next Step
+    <i class="fa-solid fa-arrow-right"></i>
+</button> 
+
+                    
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+<script>
+const job = new URLSearchParams(window.location.search).get("job");
+
+const jobTitles = {
+    java: "Java Developer",
+    product: "Product Designer",
+    ux: "UX Designer",
+    frontend: "Frontend Developer",
+    data: "Data Analyst",
+    marketing: "Marketing Executive",
+    devops: "DevOps Engineer",
+    sales: "Sales Representative"
+};
+
+const selectedTitle = jobTitles[job] || "Java Developer";
+
+document.getElementById("jobTitle").textContent =
+    "Apply for " + selectedTitle;
+</script>
+</body>
+</html>

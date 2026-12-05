@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Review Application - HireSphere</title>
+
+    <link rel="stylesheet" href="review.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- TOP HEADER -->
+    <header class="review-header">
+
+        <div class="review-logo">
+            <i class="fa-solid fa-graduation-cap"></i>
+            HireSphere
+        </div>
+
+        <div class="header-title">
+            Apply for Job
+        </div>
+
+        <a href="apply.html" class="exit-btn">
+            <i class="fa-solid fa-arrow-left"></i>
+            Back
+        </a>
+
+    </header>
+
+
+    <!-- JOB TITLE -->
+    <div class="job-header">
+
+        <div>
+            <h2 id="reviewJobTitle">Java Developer</h2>
+            <p>Tech Solutions • Pune, Maharashtra</p>
+        </div>
+
+        <div class="job-type">
+            Full-time
+        </div>
+
+    </div>
+
+
+    <!-- MAIN AREA -->
+    <div class="review-container">
+
+
+        <!-- LEFT STEPS -->
+        <aside class="steps-sidebar">
+
+            <div class="side-step completed">
+                <div class="step-number">1</div>
+                <div>
+                    <strong>Application Form</strong>
+                    <span>Complete</span>
+                </div>
+            </div>
+
+            <div class="side-step active">
+                <div class="step-number">2</div>
+                <div>
+                    <strong>Review Details</strong>
+                    <span>In Progress</span>
+                </div>
+            </div>
+
+            <div class="side-step">
+                <div class="step-number">3</div>
+                <div>
+                    <strong>Submit</strong>
+                    <span>Pending</span>
+                </div>
+            </div>
+
+        </aside>
+
+
+        <!-- RIGHT CONTENT -->
+        <main class="review-content">
+
+            <div class="content-top">
+
+                <div>
+                    <p class="step-count">
+                        Step 2 of 3: Review and Submit
+                    </p>
+
+                    <h1>Review your application</h1>
+
+                    <p>
+                        Please review your application details before submitting.
+                    </p>
+                </div>
+
+                <div class="top-buttons">
+                    <button class="draft-btn">
+                        Save as Draft
+                    </button>
+
+                    <button class="previous-btn"
+                        onclick="window.location.href='apply.html'">
+                        <i class="fa-solid fa-chevron-left"></i>
+                        Previous
+                    </button>
+
+                    <button class="submit-top-btn"
+                        onclick="submitApplication()">
+                        Submit
+                    </button>
+                </div>
+
+            </div>
+
+
+            <!-- PERSONAL INFORMATION -->
+            <section class="review-section">
+
+                <div class="section-title">
+                    <i class="fa-solid fa-chevron-down"></i>
+                    Personal Information
+                </div>
+
+                <div class="details-grid">
+
+                    <div class="details-grid">
+
+    <div class="detail">
+        <label>Full Name</label>
+        <input type="text" id="reviewName" value="Enter Your Name">
+    </div>
+
+    <div class="detail">
+        <label>Email Address</label>
+        <input type="email" id="reviewEmail" value="Enter your Email">
+    </div>
+
+    <div class="detail">
+        <label>Phone Number</label>
+        <input type="tel" id="reviewPhone" value=" Enter your Phone Number">
+    </div>
+
+    <div class="detail">
+        <label>Qualification</label>
+        <input type="text" id="reviewQualification"
+            value="Enter your Qualification">
+    </div>
+
+</div>
+                
+        
+            
+
+            </section>
+
+
+            <!-- SKILLS -->
+            <section class="review-section collapsed">
+
+                <div class="section-title">
+                    <i class="fa-solid fa-chevron-right"></i>
+                    Skills
+                </div>
+
+                <div class="section-content">
+    <input
+        type="text"
+        id="reviewSkills"
+        value="enter your skills">
+</div>
+                    
+                        
+                    
+                
+
+            </section>
+
+
+            <!-- RESUME -->
+            <section class="review-section">
+
+                <div class="section-title">
+                    <i class="fa-solid fa-chevron-down"></i>
+                    Resume Attachment
+                </div>
+
+                <div class="attachment">
+
+                    <div class="attachment-icon">
+                        <i class="fa-solid fa-file-pdf"></i>
+                    </div>
+
+                    <div>
+                        <strong id="reviewResume">
+                            Resume not uploaded
+                        </strong>
+
+                        <span>
+                            PDF / DOC / DOCX
+                        </span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- PHOTO -->
+            <section class="review-section collapsed">
+
+                <div class="section-title">
+                    <i class="fa-solid fa-chevron-right"></i>
+                    Profile Photo
+                </div>
+
+                <div class="section-content">
+                    <p>Profile photo uploaded</p>
+                </div>
+
+            </section>
+
+
+            <!-- COVER LETTER -->
+            <section class="review-section">
+
+                <div class="section-title">
+                    <i class="fa-solid fa-chevron-down"></i>
+                    Cover Letter
+                </div>
+
+                <div class="cover-letter">
+
+    <textarea id="reviewCoverLetter"
+        placeholder="Write your cover letter here...">Your cover letter will appear here after completing the application form.</textarea>
+                </div>
+
+
+    
+
+                    
+                
+                        
+                    
+
+                
+
+            </section>
+
+
+            <!-- CONFIRMATION -->
+            <div class="confirmation">
+
+                <label>
+                    <input type="checkbox" id="confirmBox">
+
+                    <span>
+                        I confirm that the information provided above is
+                        correct and I want to submit this application.
+                    </span>
+                </label>
+
+            </div>
+
+
+            <!-- BOTTOM BUTTONS -->
+            <div class="bottom-buttons">
+
+                <button class="back-btn"
+                    onclick="window.location.href='apply.html'">
+
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Previous
+
+                </button>
+
+                <button class="submit-btn"
+                    onclick="submitApplication()">
+
+                    Submit Application
+                    <i class="fa-solid fa-paper-plane"></i>
+
+                </button>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <script>
+
+        function submitApplication() {
+
+            const checkbox = document.getElementById("confirmBox");
+
+            if (!checkbox.checked) {
+
+                alert("Please confirm that your information is correct.");
+
+                return;
+            }
+
+            const job=new
+            URLSearchParams(window.location.search).get("job");
+
+            window.location.href = "application-success.html";
+        }
+const jobTitles = {
+    java: "Java Developer",
+    product: "Product Designer",
+    ux: "UX Designer",
+    frontend: "Frontend Developer",
+    data: "Data Analyst",
+    marketing: "Marketing Executive",
+    devops: "DevOps Engineer",
+    sales: "Sales Representative"
+};
+
+const selectedJob = new URLSearchParams(window.location.search).get("job");
+
+document.getElementById("reviewJobTitle").textContent =
+    jobTitles[selectedJob] || "Java Developer";
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,691 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    color: #333;
+}
+
+
+/* =========================
+   TOP HEADER
+========================= */
+
+.review-header {
+    height: 64px;
+    background: #4964d8;
+    color: white;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 35px;
+
+    position: relative;
+}
+
+.review-logo {
+    font-size: 22px;
+    font-weight: bold;
+
+    display: flex;
+    align-items: center;
+
+    width: 33%;
+}
+
+.review-logo i {
+    margin-right: 9px;
+}
+
+.header-title {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.exit-btn {
+    margin-left: auto;
+
+    color: white;
+    text-decoration: none;
+
+    font-size: 13px;
+
+    padding: 8px 15px;
+
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 4px;
+}
+
+.exit-btn:hover {
+    background: rgba(255,255,255,0.12);
+}
+
+
+/* =========================
+   JOB HEADER
+========================= */
+
+.job-header {
+    background: white;
+
+    padding: 18px 40px;
+
+    border-bottom: 1px solid #ddd;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.job-header h2 {
+    font-size: 19px;
+    color: #222;
+
+    margin-bottom: 5px;
+}
+
+.job-header p {
+    color: #777;
+    font-size: 13px;
+}
+
+.job-type {
+    background: #4964d8;
+    color: white;
+
+    padding: 7px 15px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: bold;
+}
+
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.review-container {
+    max-width: 1200px;
+
+    margin: 25px auto;
+
+    display: grid;
+
+    grid-template-columns: 230px 1fr;
+
+    background: white;
+
+    border: 1px solid #ddd;
+
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+
+/* =========================
+   LEFT SIDEBAR
+========================= */
+
+.steps-sidebar {
+    background: #f8f9fc;
+
+    border-right: 1px solid #ddd;
+}
+
+.side-step {
+    min-height: 85px;
+
+    padding: 18px 15px;
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+
+    border-bottom: 1px solid #e1e1e1;
+
+    position: relative;
+}
+
+.step-number {
+    width: 27px;
+    height: 27px;
+
+    border-radius: 50%;
+
+    background: #e4e6eb;
+
+    color: #777;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 12px;
+    font-weight: bold;
+
+    flex-shrink: 0;
+}
+
+.side-step strong {
+    display: block;
+
+    font-size: 12px;
+
+    color: #333;
+
+    margin-bottom: 5px;
+}
+
+.side-step span {
+    display: block;
+
+    font-size: 10px;
+
+    color: #999;
+}
+
+
+/* completed */
+
+.side-step.completed .step-number {
+    background: #4964d8;
+    color: white;
+}
+
+.side-step.completed span {
+    color: #4964d8;
+}
+
+
+/* active */
+
+.side-step.active {
+    background: #eef1ff;
+
+    border-left: 4px solid #4964d8;
+}
+
+.side-step.active .step-number {
+    background: #4964d8;
+    color: white;
+}
+
+.side-step.active strong {
+    color: #4964d8;
+}
+
+.side-step.active span {
+    color: #4964d8;
+    font-weight: bold;
+}
+
+
+/* =========================
+   RIGHT CONTENT
+========================= */
+
+.review-content {
+    padding: 28px 32px;
+}
+
+.content-top {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: flex-start;
+
+    border-bottom: 1px solid #ddd;
+
+    padding-bottom: 20px;
+
+    margin-bottom: 20px;
+}
+
+.step-count {
+    font-size: 11px;
+
+    color: #4964d8;
+
+    font-weight: bold;
+
+    margin-bottom: 6px;
+}
+
+.content-top h1 {
+    font-size: 23px;
+
+    color: #222;
+
+    margin-bottom: 6px;
+}
+
+.content-top p:not(.step-count) {
+    font-size: 13px;
+
+    color: #777;
+}
+
+
+/* =========================
+   TOP BUTTONS
+========================= */
+
+.top-buttons {
+    display: flex;
+
+    gap: 7px;
+}
+
+.top-buttons button {
+    padding: 8px 13px;
+
+    border-radius: 3px;
+
+    font-size: 11px;
+
+    cursor: pointer;
+}
+
+.draft-btn {
+    background: white;
+
+    border: 1px solid #ccc;
+
+    color: #555;
+}
+
+.previous-btn {
+    background: white;
+
+    border: 1px solid #bbb;
+
+    color: #444;
+}
+
+.submit-top-btn {
+    background: #4964d8;
+
+    border: 1px solid #4964d8;
+
+    color: white;
+}
+
+
+/* =========================
+   REVIEW SECTIONS
+========================= */
+
+.review-section {
+    border: 1px solid #ddd;
+
+    margin-bottom: 8px;
+
+    background: white;
+}
+
+.section-title {
+    min-height: 42px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 0 13px;
+
+    background: #f8f9fc;
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    color: #333;
+
+    cursor: pointer;
+}
+
+.section-title i {
+    font-size: 9px;
+
+    color: #4964d8;
+
+    width: 10px;
+}
+
+.details-grid {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 20px;
+
+    padding: 18px;
+}
+
+.detail {
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+}
+
+.detail label {
+    font-size: 10px;
+
+    color: #888;
+
+    text-transform: uppercase;
+}
+
+.detail span {
+    font-size: 13px;
+
+    color: #333;
+
+    font-weight: 500;
+}
+
+
+/* =========================
+   COLLAPSED
+========================= */
+
+.collapsed .section-title {
+    background: white;
+}
+
+
+/* =========================
+   ATTACHMENT
+========================= */
+
+.attachment {
+    padding: 16px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+}
+
+.attachment-icon {
+    width: 40px;
+    height: 40px;
+
+    background: #eef1ff;
+
+    color: #4964d8;
+
+    border-radius: 5px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 18px;
+}
+
+.attachment strong {
+    display: block;
+
+    font-size: 13px;
+
+    margin-bottom: 4px;
+}
+
+.attachment span {
+    font-size: 10px;
+
+    color: #999;
+}
+
+
+/* =========================
+   COVER LETTER
+========================= */
+
+.cover-letter {
+    padding: 16px;
+
+    font-size: 13px;
+
+    color: #666;
+
+    line-height: 1.6;
+}
+
+
+/* =========================
+   CONFIRMATION
+========================= */
+
+.confirmation {
+    margin-top: 18px;
+
+    padding: 15px;
+
+    background: #f5f7ff;
+
+    border: 1px solid #dce2ff;
+
+    border-radius: 4px;
+}
+
+.confirmation label {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 9px;
+
+    font-size: 12px;
+
+    color: #555;
+
+    cursor: pointer;
+}
+
+.confirmation input {
+    margin-top: 2px;
+
+    accent-color: #4964d8;
+}
+
+
+/* =========================
+   BOTTOM BUTTONS
+========================= */
+
+.bottom-buttons {
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-top: 22px;
+
+    padding-top: 18px;
+
+    border-top: 1px solid #ddd;
+}
+
+.bottom-buttons button {
+    padding: 11px 22px;
+
+    border-radius: 4px;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.back-btn {
+    background: white;
+
+    border: 1px solid #bbb;
+
+    color: #555;
+}
+
+.submit-btn {
+    background: #4964d8;
+
+    border: 1px solid #4964d8;
+
+    color: white;
+}
+
+.submit-btn:hover,
+.submit-top-btn:hover {
+    background: #354fc5;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+    .review-header {
+        padding: 0 15px;
+    }
+
+    .review-logo {
+        font-size: 18px;
+        width: auto;
+    }
+
+    .header-title {
+        display: none;
+    }
+
+    .job-header {
+        padding: 15px;
+    }
+
+    .review-container {
+        margin: 10px;
+
+        grid-template-columns: 1fr;
+    }
+
+    .steps-sidebar {
+        border-right: none;
+
+        border-bottom: 1px solid #ddd;
+
+        display: flex;
+    }
+
+    .side-step {
+        flex: 1;
+
+        min-height: 70px;
+
+        padding: 12px 7px;
+
+        gap: 5px;
+    }
+
+    .side-step strong {
+        font-size: 9px;
+    }
+
+    .side-step span {
+        font-size: 8px;
+    }
+
+    .review-content {
+        padding: 20px 15px;
+    }
+
+    .content-top {
+        flex-direction: column;
+
+        gap: 15px;
+    }
+
+    .top-buttons {
+        width: 100%;
+    }
+
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* EDITABLE REVIEW FIELDS */
+
+.detail input,
+.section-content input {
+    width: 100%;
+    border: 1px solid transparent;
+    background: transparent;
+
+    padding: 6px 8px;
+
+    font-size: 13px;
+    color: #333;
+
+    border-radius: 4px;
+    outline: none;
+}
+
+.detail input:hover,
+.section-content input:hover {
+    background: #f7f8fc;
+}
+
+.detail input:focus,
+.section-content input:focus {
+    border-color: #4964d8;
+    background: white;
+    box-shadow: 0 0 0 2px rgba(73,100,216,0.08);
+}
+
+.section-content {
+    padding: 15px;
+}
+
+.section-content input {
+    border: 1px solid #ddd;
+    background: white;
+}
+
+
+/* COVER LETTER EDITOR */
+
+.cover-letter textarea {
+    width: 100%;
+    min-height: 110px;
+
+    border: 1px solid #ddd;
+    border-radius: 4px;
+
+    padding: 12px;
+
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+
+    resize: vertical;
+    outline: none;
+}
+
+.cover-letter textarea:focus {
+    border-color: #4964d8;
+    box-shadow: 0 0 0 2px rgba(73,100,216,0.08);
+}

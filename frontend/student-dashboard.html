@@ -1,0 +1,90 @@
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport"content="width=device-width,initial-scale=1.0">
+        <title>Student Dashboard-HireSphere</title>
+        <link rel="stylesheet"href="style.css">
+    </head>
+    <body>
+        <header class="dashboard-header">
+            <h2>HireSphere student Dashboard</h2>
+            <button class="logout-btn" onclick="window.location.href='index.html'">
+    Logout
+</button>
+        </header>
+        <section class="job-search">
+    <h2>Find your Dream Job</h2>
+    <input type="text" id="dashboardSearch"
+           placeholder="Search for jobs, internships...">
+    <button type="button" onclick="searchDashboard()">Search</button>
+</section>
+            
+
+            
+        
+        <section class="Dashboard-welcome">
+            <h1>welcome,student !</h1>
+            <p>manage your profile,apply for jobs,and track your applications, and Upload your resume.</p>
+
+        <section class="dashboard-cards">
+<div class="card">
+    <div class="card-icon">👤</div>
+    <h3>My profile</h3>
+    <p>View and update your profile.</p>
+    <a href="profile.html"><button>Open profile</button></a>
+</div>
+  <div class="card">
+    <div class="card-icon">💼</div>
+    <h3>Apply jobs</h3>
+    <p>Browse and apply for jobs.</p>
+    <a href="jobs.html">
+        <button>Apply Now</button>
+    
+    </a>  
+    
+</div>  
+<div class="card">
+    <div class="card-icon">📋</div>
+    <h3>My Applications</h3>
+    <p>Track your job applications.</p>
+    <button onclick="window.location.href='my-applications.html'">
+    View Applications
+</button>
+</div>
+<div class="card">
+    <div class="card-icon">📄</div>
+    <h3>Resume</h3>
+    <p>Upload or update your resume.</p>
+    <button onclick="window.location.href='resume.html'">
+    Upload Resume
+</button>
+</div>
+<div class="card">
+    <div class="card-icon">💼</div>
+    <h3>Explore Internships</h3>
+    <p>Find internships and gain practical experience.</p>
+    <button onclick="window.location.href='Internships.html'">
+        Explore Internships
+    </button>
+</div>
+</section>
+    <script>
+function searchDashboard() {
+    const value = document.getElementById("dashboardSearch").value.trim();
+
+    if (value === "") {
+        alert("Please enter a job or internship name.");
+        return;
+    }
+
+    const query = encodeURIComponent(value.toLowerCase());
+
+    if (value.toLowerCase().includes("intern")) {
+        window.location.href = "internships.html?search=" + query;
+    } else {
+        window.location.href = "jobs.html?search=" + query;
+    }
+}
+</script>        
+    </body>
+</html>

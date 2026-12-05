@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Resume - HireSphere</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="dashboard-header">
+        <h2>HireSphere Student Dashboard</h2>
+
+        <button class="logout-btn"
+            onclick="window.location.href='student-dashboard.html'">
+            Back to Dashboard
+        </button>
+    </header>
+
+    <section class="Dashboard-welcome">
+
+        <h1>My Resume</h1>
+
+        <p>Upload, view and manage your resume for job and internship applications.</p>
+
+        <section class="dashboard-cards">
+
+            <div class="card">
+                <div class="card-icon">📄</div>
+
+                <h3>Upload Resume</h3>
+
+                <p>Select your resume in PDF format.</p>
+
+                <input type="file"
+                    id="resumeFile"
+                    accept=".pdf,application/pdf">
+
+                <br><br>
+
+                <button onclick="uploadResume()">
+                    Upload Resume
+                </button>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">👁️</div>
+
+                <h3>View Resume</h3>
+
+                <p>View your uploaded resume.</p>
+
+                <button onclick="viewResume()">
+                    View Resume
+                </button>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🔄</div>
+
+                <h3>Update Resume</h3>
+
+                <p>Replace your existing resume with a new one.</p>
+
+                <button onclick="updateResume()">
+                    Update Resume
+                </button>
+            </div>
+
+        </section>
+
+        <p id="resumeMessage"></p>
+
+    </section>
+
+    <script>
+
+        let uploadedResume = null;
+        let resumeURL = null;
+
+        function uploadResume() {
+
+            const file = document.getElementById("resumeFile").files[0];
+
+            if (!file) {
+                alert("Please select your resume first.");
+                return;
+            }
+
+            if (file.type !== "application/pdf") {
+                alert("Please upload a PDF file only.");
+                return;
+            }
+
+            if (resumeURL) {
+                URL.revokeObjectURL(resumeURL);
+            }
+
+            uploadedResume = file;
+            resumeURL = URL.createObjectURL(file);
+
+            document.getElementById("resumeMessage").textContent =
+                "Resume uploaded successfully: " + file.name;
+        }
+
+        function viewResume() {
+
+            if (!uploadedResume) {
+                alert("Please upload your resume first.");
+                return;
+            }
+
+            window.open(resumeURL, "_blank");
+        }
+
+        function updateResume() {
+
+            document.getElementById("resumeFile").click();
+
+        }
+
+    </script>
+
+</body>
+</html>

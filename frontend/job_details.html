@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Job Details - HireSphere</title>
+
+    <link rel="stylesheet" href="jobs.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body class="jobs-page">
+
+    <!-- NAVBAR -->
+
+    <header class="jobs-navbar">
+
+        <div class="jobs-logo">
+            <i class="fa-solid fa-graduation-cap"></i>
+            HireSphere
+        </div>
+
+        <div class="jobs-search">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input type="text"
+                placeholder="Search jobs by title, company, or location...">
+
+        </div>
+
+        <nav class="jobs-nav">
+
+            <a href="index.html">Home</a>
+            <a href="jobs.html">Jobs</a>
+            <a href="jobs.html">Companies</a>
+
+            <a href="login.html" class="signin">
+                Sign In
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- JOB DETAILS -->
+
+    <section class="job-details-page">
+
+        <a href="jobs.html" class="back-jobs">
+            <i class="fa-solid fa-arrow-left"></i>
+            Back to Jobs
+        </a>
+
+
+        <div class="details-card">
+
+            <div class="details-header">
+
+                <div class="details-icon">
+                    <i class="fa-brands fa-java"></i>
+                </div>
+
+                <div>
+                    <h1>Java Developer</h1>
+
+                    <p>
+                        <i class="fa-solid fa-building"></i>
+                        Tech Solutions
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="details-info">
+
+                <span>
+                    <i class="fa-solid fa-location-dot"></i>
+                    Pune, Maharashtra
+                </span>
+
+                <span>
+                    <i class="fa-solid fa-indian-rupee-sign"></i>
+                    ₹3.5L - ₹6L
+                </span>
+
+                <span>
+                    <i class="fa-solid fa-briefcase"></i>
+                    Full-time
+                </span>
+
+                <span>
+                    <i class="fa-regular fa-clock"></i>
+                    1 day ago
+                </span>
+
+            </div>
+
+
+            <hr>
+
+
+            <h2>Job Description</h2>
+
+            <p class="details-text">
+                We are looking for a Java Developer to join our
+                development team. The candidate should have basic
+                knowledge of Java, SQL and Object-Oriented Programming.
+            </p>
+
+
+            <h2>Required Skills</h2>
+
+            <div class="skills">
+
+                <span>Java</span>
+                <span>SQL</span>
+                <span>OOP</span>
+                <span>HTML</span>
+                <span>CSS</span>
+
+            </div>
+
+
+            <h2>Responsibilities</h2>
+
+            <ul class="responsibilities">
+
+                <li>Develop and maintain Java applications.</li>
+
+                <li>Write and manage SQL queries.</li>
+
+                <li>Work with the development team.</li>
+
+                <li>Debug and improve existing applications.</li>
+
+            </ul>
+
+
+            <a id="applyJobBtn"href="apply.html"
+            class="apply-now-btn">
+            
+        
+                <i class="fa-solid fa-paper-plane"></i>
+                Apply Now
+            </a>
+            
+
+
+        </div>
+
+    </section>
+
+
+<script>
+
+const jobData = {
+
+    java: {
+        title: "Java Developer",
+        company: "Tech Solutions",
+        location: "Pune, Maharashtra",
+        salary: "₹3.5L - ₹6L",
+        type: "Full-time",
+        posted: "1 day ago",
+        icon: "fa-brands fa-java",
+
+        description:
+            "We are looking for a Java Developer to join our development team. The candidate should have basic knowledge of Java, SQL and Object-Oriented Programming.",
+
+        skills: [
+            "Java",
+            "SQL",
+            "OOP",
+            "HTML",
+            "CSS"
+        ],
+
+        responsibilities: [
+            "Develop and maintain Java applications.",
+            "Write and manage SQL queries.",
+            "Debug and improve existing applications."
+        ]
+    },
+
+
+    product: {
+        title: "Product Designer",
+        company: "Creative Solutions",
+        location: "Pune, Maharashtra",
+        salary: "₹4L - ₹7L",
+        type: "Full-time",
+        posted: "1 day ago",
+        icon: "fa-solid fa-palette",
+
+        description:
+            "We are looking for a creative Product Designer to join our design team. The candidate should have strong knowledge of UI/UX design and product development.",
+
+        skills: [
+            "UI/UX",
+            "Figma",
+            "HTML",
+            "CSS",
+            "Product Design"
+        ],
+
+        responsibilities: [
+            "Design user-friendly product interfaces.",
+            "Create wireframes and prototypes.",
+            "Work with developers and product teams.",
+            "Improve existing product experiences."
+        ]
+    },
+
+
+    ux: {
+        title: "UX Designer",
+        company: "Design Studio",
+        location: "Pune, Maharashtra",
+        salary: "₹4L - ₹7L",
+        type: "Full-time",
+        posted: "2 days ago",
+        icon: "fa-solid fa-pen-ruler",
+
+        description:
+            "We are looking for a UX Designer who can create simple, attractive and user-friendly digital experiences.",
+
+        skills: [
+            "UX Design",
+            "Figma",
+            "Wireframing",
+            "Prototyping",
+            "User Research"
+        ],
+
+        responsibilities: [
+            "Create user-friendly designs.",
+            "Prepare wireframes and prototypes.",
+            "Conduct user research.",
+            "Work with development teams."
+        ]
+    },
+
+
+    frontend: {
+        title: "Frontend Developer",
+        company: "Web Solutions",
+        location: "Pune, Maharashtra",
+        salary: "₹3L - ₹6L",
+        type: "Full-time",
+        posted: "2 days ago",
+        icon: "fa-solid fa-code",
+
+        description:
+            "We are looking for a Frontend Developer to build responsive and attractive web applications.",
+
+        skills: [
+            "HTML",
+            "CSS",
+            "JavaScript",
+            "React",
+            "Bootstrap"
+        ],
+
+        responsibilities: [
+            "Develop responsive websites.",
+            "Create reusable UI components.",
+            "Fix frontend bugs.",
+            "Work with backend developers."
+        ]
+    },
+
+
+    data: {
+        title: "Data Analyst",
+        company: "Data Insights",
+        location: "Pune, Maharashtra",
+        salary: "₹3.5L - ₹6L",
+        type: "Full-time",
+        posted: "3 days ago",
+        icon: "fa-solid fa-chart-column",
+
+        description:
+            "We are looking for a Data Analyst to analyze data and provide useful business insights.",
+
+        skills: [
+            "SQL",
+            "Excel",
+            "Python",
+            "Power BI",
+            "Data Analysis"
+        ],
+
+        responsibilities: [
+            "Analyze business data.",
+            "Prepare reports and dashboards.",
+            "Write SQL queries.",
+            "Identify useful data insights."
+        ]
+    },
+
+
+    marketing: {
+        title: "Marketing Executive",
+        company: "Growth Marketing",
+        location: "Pune, Maharashtra",
+        salary: "₹2.5L - ₹5L",
+        type: "Full-time",
+        posted: "3 days ago",
+        icon: "fa-solid fa-bullhorn",
+
+        description:
+            "We are looking for a Marketing Executive to support digital marketing and promotional activities.",
+
+        skills: [
+            "Digital Marketing",
+            "SEO",
+            "Social Media",
+            "Content",
+            "Communication"
+        ],
+
+        responsibilities: [
+            "Plan marketing campaigns.",
+            "Manage social media activities.",
+            "Create marketing content.",
+            "Analyze campaign performance."
+        ]
+    },
+
+
+    devops: {
+        title: "DevOps Engineer",
+        company: "Cloud Technologies",
+        location: "Pune, Maharashtra",
+        salary: "₹5L - ₹9L",
+        type: "Full-time",
+        posted: "4 days ago",
+        icon: "fa-solid fa-cloud",
+
+        description:
+            "We are looking for a DevOps Engineer to support deployment, cloud infrastructure and development operations.",
+
+        skills: [
+            "Linux",
+            "AWS",
+            "Docker",
+            "Git",
+            "CI/CD"
+        ],
+
+        responsibilities: [
+            "Manage deployment processes.",
+            "Maintain cloud infrastructure.",
+            "Monitor applications.",
+            "Improve development workflows."
+        ]
+    },
+
+
+    sales: {
+        title: "Sales Representative",
+        company: "Business Solutions",
+        location: "Pune, Maharashtra",
+        salary: "₹2.5L - ₹5L",
+        type: "Full-time",
+        posted: "4 days ago",
+        icon: "fa-solid fa-handshake",
+
+        description:
+            "We are looking for a Sales Representative to communicate with customers, generate leads and support business growth.",
+
+        skills: [
+            "Communication",
+            "Sales",
+            "Negotiation",
+            "CRM",
+            "Customer Service"
+        ],
+
+        responsibilities: [
+            "Communicate with potential customers.",
+            "Generate new business leads.",
+            "Maintain customer relationships.",
+            "Achieve sales targets."
+        ]
+    }
+
+};
+
+
+// Get selected job from URL
+const selectedJob =
+    new URLSearchParams(window.location.search).get("job");
+console.log("Selected Job:", selectedJob);
+
+// Java Developer remains the default
+const job = jobData[selectedJob] || jobData.java;
+
+
+// Update job title
+document.querySelector(".details-header h1").textContent =
+    job.title;
+
+
+// Update company
+document.querySelector(".details-header p").innerHTML =
+    '<i class="fa-solid fa-building"></i> ' + job.company;
+
+
+// Update icon
+document.querySelector(".details-icon i").className =
+    job.icon;
+
+
+// Update location
+const info = document.querySelectorAll(".details-info span");
+
+info[0].innerHTML =
+    '<i class="fa-solid fa-location-dot"></i> ' +
+    job.location;
+
+
+// Update salary
+info[1].innerHTML =
+    '<i class="fa-solid fa-indian-rupee-sign"></i> ' +
+    job.salary;
+
+
+// Update job type
+info[2].innerHTML =
+    '<i class="fa-solid fa-briefcase"></i> ' +
+    job.type;
+
+
+// Update posted time
+info[3].innerHTML =
+    '<i class="fa-regular fa-clock"></i> ' +
+    job.posted;
+
+
+// Update description
+document.querySelector(".details-text").textContent =
+    job.description;
+
+
+// Update skills
+const skillsBox =
+    document.querySelector(".skills");
+
+skillsBox.innerHTML = "";
+
+job.skills.forEach(function(skill) {
+
+    const skillSpan =
+        document.createElement("span");
+
+    skillSpan.textContent = skill;
+
+    skillsBox.appendChild(skillSpan);
+
+});
+
+
+// Update responsibilities
+const responsibilityBox =
+    document.querySelector(".responsibilities");
+
+responsibilityBox.innerHTML = "";
+
+job.responsibilities.forEach(function(item) {
+
+    const li =
+        document.createElement("li");
+
+    li.textContent = item;
+
+    responsibilityBox.appendChild(li);
+
+});
+
+
+// Update browser title
+document.title =
+    job.title + " - HireSphere";
+const applyBtn = document.getElementById("applyJobBtn");
+
+applyBtn.href = "apply.html?job=" + selectedJob;
+console.log(applyBtn.href);
+</script>
+</body>
+</html>

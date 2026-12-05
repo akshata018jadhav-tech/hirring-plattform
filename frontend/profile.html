@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile - HireSphere</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+
+        <div class="logo">
+            <div class="logo-icon">H</div>
+            <span>HireSphere</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="#">Jobs</a>
+            <a href="#">Internships</a>
+            <a href="#">Companies</a>
+            <a href="student-dashboard.html">Dashboard</a>
+        </div>
+
+        <div class="student">
+            <div class="student-icon">👤</div>
+            <span>Student ▾</span>
+        </div>
+
+    </nav>
+
+
+    <!-- Profile Section -->
+    <main class="profile-main">
+
+        <div class="profile-card">
+
+            <div class="profile-heading">
+                <h1>My Profile</h1>
+                <div class="heading-line"></div>
+
+                <p>
+                    Create and update your HireSphere profile.
+                </p>
+            </div>
+
+
+            <!-- Profile Image -->
+            <div class="avatar-section">
+
+                <div class="avatar">
+                    <span>👤</span>
+
+                    <div class="edit-icon">✎</div>
+                </div>
+
+            </div>
+
+
+            <!-- Profile Form -->
+            <form class="profile-form">
+
+                <div class="form-group">
+
+                    <label>Full Name</label>
+
+                    <div class="input-box">
+                        <span>👤</span>
+
+                        <input
+                            type="text"
+                            id="fullName"
+                            placeholder="Enter your full name"
+                        >
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Email</label>
+
+                    <div class="input-box">
+                        <span>✉</span>
+
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Enter your email"
+                        >
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Phone Number</label>
+
+                    <div class="input-box">
+                        <span>☎</span>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            placeholder="Enter your phone number"
+                        >
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Education</label>
+
+                    <div class="input-box">
+                        <span>🎓</span>
+
+                        <input
+                            type="text"
+                            id="education"
+                            placeholder="Enter your education"
+                        >
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="save-btn"
+                    onclick="saveProfile()"
+                >
+                    💾 &nbsp; Save Profile
+                </button>
+
+            </form>
+
+
+            <div class="profile-footer">
+
+                <div class="footer-line">
+                    ♡
+                </div>
+
+                <p>
+                    Your profile helps recruiters find the best match for you.
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+   <script>
+    window.onload = function () {
+    const savedProfile = JSON.parse(
+        localStorage.getItem("hireSphereProfile") || "{}"
+    );
+
+    document.getElementById("fullName").value =
+        savedProfile.fullName || "";
+
+    document.getElementById("email").value =
+        savedProfile.email || "";
+
+    document.getElementById("phone").value =
+        savedProfile.phone || "";
+
+    document.getElementById("education").value =
+        savedProfile.education || "";
+};
+    function saveProfile() {
+        const profile = {
+            fullName: document.getElementById("fullName").value,
+            email: document.getElementById("email").value,
+            phone: document.getElementById("phone").value,
+            education: document.getElementById("education").value
+        };
+
+        localStorage.setItem("hireSphereProfile", JSON.stringify(profile));
+
+        alert("Profile saved successfully!");
+    }
+</script> 
+
+        
+            
+
+
+
+
+
+
+
+
+
+    
+        
+
+    
+
+</body>
+
+</html>
